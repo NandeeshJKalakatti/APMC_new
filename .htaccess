@@ -1,0 +1,17 @@
+# Disable directory browsing
+Options -Indexes
+
+# Redirect to public folder
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /APMC_new/
+    
+    # Redirect to public folder
+    RewriteCond %{REQUEST_URI} !^/APMC_new/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+    
+    # Remove public from URL
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/index.php/$1 [L]
+</IfModule>
